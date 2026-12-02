@@ -1,5 +1,5 @@
 ARG BASEIMAGE=rucio/rucio-clients
-ARG BASETAG=release-41.2.1
+ARG BASETAG=release-41.5.1
 
 FROM ${BASEIMAGE}:${BASETAG}
 
@@ -19,5 +19,8 @@ ADD --chown=user:user rucio.default.cfg.et /opt/user/rucio.default.cfg
 
 # CE Rucio client configuration
 ADD rucio_CE.cfg /opt/rucio/etc/rucio_CE.cfg
+
+# ET-CE MRI Rucio client configuration
+ADD rucio-mri.cfg /opt/rucio/etc/rucio-mri.cfg
 
 ENTRYPOINT ["/bin/bash"]
