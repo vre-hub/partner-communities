@@ -56,9 +56,13 @@ The Rucio client configuration files inside the container are:
 
    Of course, the same method can be used to define new parameters that are not already present in the configuration file.
 
+- Multi-RI Rucio client configuration file: `/opt/rucio/etc/rucio-mri.cfg`
+
+   This file is a copy of the `rucio-mri.cfg` file in this repository. This configuration file is used by the Rucio development working group within ET EIB. Should not be used by normal users.
+
 - CE Rucio client configuration file: `/opt/rucio/etc/rucio_CE.cfg`
 
-   This file is a copy of the `rucio_CE.cfg` file in this repository. This configuration file is referenced from the ET configuration file.
+   This file is a copy of the `rucio_CE.cfg` file in this repository. This configuration file is referenced from the multi-RI configuration file. Should not be used by normal users.
 
 If you want to use your own custom configuration file, instead of overriding single parameters via environment variables like shown above, you can bind mount your configuration file into the container by means of the `--volume (-v)` option of the `docker run` command. Here is an example that bind mounts the local file `/path/to/rucio.cfg` into the container at `/opt/rucio/etc/rucio.cfg`, effectively replacing the ET configuration file:
 
