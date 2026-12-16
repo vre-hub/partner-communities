@@ -26,7 +26,7 @@ $ docker run --rm --user root -it --name=et-rucio-client ghcr.io/vre-hub/et-ruci
 
 As soon as you execute a rucio command without a valid token, you will be presented with a personalized link to the ET Indigo IAM. Open the link in a browser and authenticate to the ET Indigo IAM. Go back to the container; Rucio will retrtieve the token from ET Indigo IAM automatically and place it in `/tmp/root/.rucio_root/auth_token_for_default_account` (the `root` parts in this path correspond to the user you are inside the container, which is the user set via the `--user` option in the `docker run` command above).
 
-**Note**: *Images for Rucio client versions 35.7.0 and 38.5.1 contain the multi-RI capable client in a separate executable named `rucio-mri`, because on those versions the multi-RI capable client was not yet part of the official Rucio release.*
+**Note**: *Images for Rucio client version 38.5.1 contain the multi-RI capable client in a separate executable named `rucio-mri`, because on those versions the multi-RI capable client was not yet part of the official Rucio release.*
 
 ## Build your own docker image
 
@@ -76,7 +76,7 @@ Another thing you may need to do is to set environment variables inside the cont
 
 ## Image tag naming rules and convention
 
-Every new commit to the `main` branch of this project that modifies a file in the `ET/containers/rucio-client` directory (except for the `README.md` file) triggers the build of a new `et-rucio-client` docker image in the [container registry](https://github.com/vre-hub/vre/pkgs/container/et-rucio-client). Starting from image tag `38.5.1-mri`, the naming of the image tag follows these rules:
+Every new commit to the `main` branch of this project that modifies a file in the `ET/containers/rucio-client` directory (except for the `README.md` file) triggers the build of a new `et-rucio-client` docker image in the [container registry](https://github.com/vre-hub/vre/pkgs/container/et-rucio-client). The naming of the image tag follows these rules:
 
 - If the commit has an associated git tag, use the git tag as the docker image tag. If in addition the git tag doesn't contain the string `-rc`, move the `latest` image tag to this docker image. These are the images that are supposed to be good for use. **Users should always use the image with the `latest` tag.**
 
