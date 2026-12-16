@@ -4,7 +4,7 @@ This directory contains the Dockerfile for the Rucio client enabled for the ET V
 
 Please refer to the official [Rucio clients repo](https://github.com/rucio/containers/tree/master/clients) for more information.
 
-The docker images for the ET Rucio client can be found [here](https://github.com/vre-hub/vre/pkgs/container/et-rucio-client) and they can be pulled with:
+The docker images for the ET Rucio client can be found [here](https://github.com/vre-hub/partner-communities/pkgs/container/et-rucio-client) and they can be pulled with:
 
 ```
 $ docker pull ghcr.io/vre-hub/et-rucio-client[:imagetag]
@@ -76,7 +76,7 @@ Another thing you may need to do is to set environment variables inside the cont
 
 ## Image tag naming rules and convention
 
-Every new commit to the `main` branch of this project that modifies a file in the `ET/containers/rucio-client` directory (except for the `README.md` file) triggers the build of a new `et-rucio-client` docker image in the [container registry](https://github.com/vre-hub/vre/pkgs/container/et-rucio-client). The naming of the image tag follows these rules:
+Every new commit to the `main` branch of this project that modifies a file in the `ET/containers/rucio-client` directory (except for the `README.md` file) triggers the build of a new `et-rucio-client` docker image in the [container registry](https://github.com/vre-hub/partner-communities/pkgs/container/et-rucio-client). The naming of the image tag follows these rules:
 
 - If the commit has an associated git tag, use the git tag as the docker image tag. If in addition the git tag doesn't contain the string `-rc`, move the `latest` image tag to this docker image. These are the images that are supposed to be good for use. **Users should always use the image with the `latest` tag.**
 
